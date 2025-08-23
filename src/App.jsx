@@ -9,6 +9,7 @@ import PageNotFound from "./Pages/PageNotFound";
 import Login from "./Pages/Login";
 import AppLayout from "./pages/AppLayout";
 import CityList from "./components/CityList";
+import City from "./components/City";
 import CountryList from "./components/CountryList";
 
 function App() {
@@ -43,7 +44,7 @@ function App() {
         <Route index element={<Homepage />} />
         <Route path="product" element={<Product />} />
         <Route path="pricing" element={<Pricing />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="login" element={<Login />} />
         <Route path="app" element={<AppLayout />}>
           <Route
             index
@@ -53,6 +54,7 @@ function App() {
             path="cities"
             element={<CityList cities={cities} isLoding={isLoding} />}
           />
+          <Route path="cities/:id" element={<City />} />
           <Route
             path="country"
             element={<CountryList cities={cities} isLoding={isLoding} />}
