@@ -53,7 +53,10 @@ function App() {
             path="cities"
             element={<CityList cities={cities} isLoding={isLoding} />}
           />
-          <Route path="country" element={<CountryList />} />
+          <Route
+            path="country"
+            element={<CountryList cities={cities} isLoding={isLoding} />}
+          />
           <Route path="form" element={<p>form</p>} />
         </Route>
         <Route path="*" element={<PageNotFound />} />

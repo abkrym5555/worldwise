@@ -5,9 +5,8 @@ import styles from "./CityList.module.css";
 import Spinner from "./Spinner";
 function CityList({ isLoding, cities }) {
   if (isLoding) return <Spinner />;
-  if (!cities.length) {
+  if (!cities.length)
     return <Message message={"Add your first city by clicking on the map"} />;
-  }
 
   return (
     <ul className={styles.cityList}>
