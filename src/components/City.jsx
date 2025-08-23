@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import styles from "./City.module.css";
 
 const formatDate = (date) =>
@@ -12,6 +12,10 @@ const formatDate = (date) =>
 function City() {
   const { id } = useParams();
 
+  const [searchParams, setSearchParame] = useSearchParams();
+  const lat = searchParams.get("lat");
+  const lng = searchParams.get("lng");
+
   // TEMP DATA
   const currentCity = {
     cityName: "Lisbon",
@@ -21,7 +25,15 @@ function City() {
   };
 
   const { cityName, emoji, date, notes } = currentCity;
-  return <h1>{id}</h1>;
+  return (
+    <h1>
+      {id}
+      <br />
+      <span>
+        {lat}**{lng}
+      </span>
+    </h1>
+  );
   return (
     <div className={styles.city}>
       <div className={styles.row}>
