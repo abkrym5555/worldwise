@@ -1,5 +1,9 @@
 import { useParams, useSearchParams } from "react-router-dom";
+import { useCityContext } from "../../Contexts/CityContext";
 import styles from "./City.module.css";
+import { useEffect } from "react";
+import Spinner from "../Spinner/Spinner";
+import ButtonBack from "../ButtonBack/ButtonBack";
 
 const formatDate = (date) =>
   new Intl.DateTimeFormat("en", {
@@ -11,29 +15,19 @@ const formatDate = (date) =>
 
 function City() {
   const { id } = useParams();
+  const { currentCity, getCity, isLoding } = useCityContext();
 
-  const [searchParams, setSearchParame] = useSearchParams();
-  const lat = searchParams.get("lat");
-  const lng = searchParams.get("lng");
-
-  // TEMP DATA
-  const currentCity = {
-    cityName: "Lisbon",
-    emoji: "🇵🇹",
-    date: "2027-10-31T15:59:59.138Z",
-    notes: "My favorite city so far!",
-  };
+  useEffect(
+    function () {
+      getCity(id);
+    },
+    [id]
+  );
 
   const { cityName, emoji, date, notes } = currentCity;
-  return (
-    <h1>
-      {id}
-      <br />
-      <span>
-        {lat}**{lng}
-      </span>
-    </h1>
-  );
+
+  if (isLoding) return <Spinner />;
+
   return (
     <div className={styles.city}>
       <div className={styles.row}>
@@ -66,9 +60,9 @@ function City() {
         </a>
       </div>
 
-      {/* <div>
+      <div>
         <ButtonBack />
-      </div> */}
+      </div>
     </div>
   );
 }
