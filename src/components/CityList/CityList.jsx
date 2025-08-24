@@ -1,8 +1,8 @@
-import CityItem from "./CityItem";
-import Message from "./Message";
+import CityItem from "../CityItem/CityItem";
+import Message from "../Messagae/Message";
 import styles from "./CityList.module.css";
 
-import Spinner from "./Spinner";
+import Spinner from "../Spinner/Spinner";
 function CityList({ isLoding, cities }) {
   if (isLoding) return <Spinner />;
   if (!cities.length)

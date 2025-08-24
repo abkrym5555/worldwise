@@ -1,7 +1,7 @@
-import CountryItem from "./CountryItem";
+import CountryItem from "../CountryItem/CountryItem";
 import styles from "./CountryList.module.css";
-import Message from "./Message";
-import Spinner from "./Spinner";
+import Message from "../Messagae/Message";
+import Spinner from "../Spinner/Spinner";
 
 function CountryList({ isLoding, cities }) {
   const countries = cities.reduce((acc, city) => {

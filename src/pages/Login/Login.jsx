@@ -1,6 +1,6 @@
 import { useState } from "react";
 import styles from "./Login.module.css";
-import PageNav from "../components/PageNav";
+import PageNav from "../../components/PageNav/PageNav";
 import { useNavigate } from "react-router-dom";
 
 export default function Login() {

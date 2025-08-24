@@ -2,16 +2,16 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 // _______________import components________________
-import Homepage from "./Pages/HomePage";
-import Product from "./Pages/Product";
+import Homepage from "./pages/HomePage/Homepage";
+import Product from "./pages/Product/Product";
 import Pricing from "./Pages/Pricing";
-import PageNotFound from "./Pages/PageNotFound";
-import Login from "./Pages/Login";
-import AppLayout from "./pages/AppLayout";
-import CityList from "./components/CityList";
-import City from "./components/City";
-import CountryList from "./components/CountryList";
-import Form from "./components/Form";
+import PageNotFound from "./pages/PageNotFound/PageNotFound";
+import Login from "./pages/Login/Login";
+import AppLayout from "./pages/AppLayout/AppLayout";
+import CityList from "./components/CityList/CityList";
+import City from "./components/City/City";
+import CountryList from "./components/CountyList/CountryList";
+import Form from "./components/Form/Form";
 
 function App() {
   /*__________states__________*/

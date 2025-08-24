@@ -1,6 +1,6 @@
 import styles from "./Sidebar.module.css";
-import Logo from "./Logo";
-import AppNav from "./AppNav";
+import Logo from "../Logo/Logo";
+import AppNav from "../AappNav/AppNav";
 import { Outlet } from "react-router-dom";
 function SideBar() {
   return (

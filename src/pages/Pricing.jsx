@@ -1,8 +1,7 @@
 // Uses the same styles as Product
-import PageNav from "../components/PageNav";
-import styles from "./Product.module.css";
-
-export default function Product() {
+import PageNav from "../components/PageNav/PageNav";
+import styles from "./Product/Product.module.css";
+export default function Pricing() {
   return (
     <main className={styles.product}>
       <PageNav />
