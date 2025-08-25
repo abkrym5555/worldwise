@@ -13,6 +13,7 @@ import CityList from "./components/CityList/CityList";
 import City from "./components/City/City";
 import CountryList from "./components/CountyList/CountryList";
 import Form from "./components/Form/Form";
+import ProtuctedRoute from "./pages/ProtuctedRoute";
 
 function App() {
   return (
@@ -24,7 +25,14 @@ function App() {
             <Route path="product" element={<Product />} />
             <Route path="pricing" element={<Pricing />} />
             <Route path="login" element={<Login />} />
-            <Route path="app" element={<AppLayout />}>
+            <Route
+              path="app"
+              element={
+                <ProtuctedRoute>
+                  <AppLayout />
+                </ProtuctedRoute>
+              }
+            >
               <Route index element={<CityList />} />
               <Route path="cities" element={<CityList />} />
               <Route path="cities/:id" element={<City />} />

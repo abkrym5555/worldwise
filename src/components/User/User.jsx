@@ -12,6 +12,7 @@ const FAKE_USER = {
 function User() {
   const { user, logout, isAuth } = useAuthContext();
   const navigate = useNavigate();
+
   function handleClick() {
     logout();
     navigate("/");
