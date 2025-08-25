@@ -44,6 +44,20 @@ function CityProvider({ children }) {
       setisLoding(false);
     }
   }
+
+  async function deleteCity(id) {
+    try {
+      setisLoding(true);
+      await fetch(`http://localhost:9000/cities/${id}`, {
+        method: "DELETE",
+      });
+      setCities((cities) => cities.filter((city) => city.id !== id));
+    } catch (error) {
+      console.error(error.message);
+    } finally {
+      setisLoding(false);
+    }
+  }
   /*_________renders_________*/
   useEffect(() => {
     async function getData() {
@@ -66,7 +80,7 @@ function CityProvider({ children }) {
 
   return (
     <CityContext.Provider
-      value={{ cities, isLoding, currentCity, getCity, creatCity }}
+      value={{ cities, isLoding, currentCity, getCity, creatCity, deleteCity }}
     >
       {children}
     </CityContext.Provider>
