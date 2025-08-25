@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useUrlPosition } from "../../hooks/useUrlPosition";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 
 import styles from "./Form.module.css";
 import Button from "../Button/Button";
@@ -27,8 +29,13 @@ function Form() {
   const [emoji, setEmoji] = useState("");
   const [geoError, setGeoError] = useState("");
 
+  function handelSubmitForm(e) {
+    e.preventDefault();
+  }
+
   useEffect(
     function () {
+      if (!lat && !lng) return;
       async function fetchCituName() {
         try {
           setisLodinCcityName(true);
@@ -43,7 +50,6 @@ function Form() {
           setCityName(data.city || data.locality || "");
           setCountry(data.countryName);
           setEmoji(convertToEmoji(data.countryCode));
-          console.log(data);
         } catch (error) {
           setGeoError(error.message);
         } finally {
@@ -56,13 +62,18 @@ function Form() {
   );
 
   if (isLodinCcityName) return <Spinner />;
-
+  if (!lat && !lng) return <Message message={"start by click on the map"} />;
   if (geoError) {
     return <Message message={geoError} />;
   }
 
   return (
-    <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
+    <form
+      className={styles.form}
+      onSubmit={(e) => {
+        handelSubmitForm(e);
+      }}
+    >
       <div className={styles.row}>
         <label htmlFor="cityName">City name</label>
         <input
@@ -75,11 +86,8 @@ function Form() {
 
       <div className={styles.row}>
         <label htmlFor="date">When did you go to {cityName}?</label>
-        <input
-          id="date"
-          onChange={(e) => setDate(e.target.value)}
-          value={date}
-        />
+
+        <DatePicker selected={date} onChange={(date) => setDate(date)} />
       </div>
 
       <div className={styles.row}>
@@ -93,7 +101,6 @@ function Form() {
 
       <div className={styles.buttons}>
         <Button type="primary">Add</Button>
-
         <ButtonBack />
       </div>
     </form>
