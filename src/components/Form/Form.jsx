@@ -1,11 +1,13 @@
 // "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=0&longitude=0"
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useUrlPosition } from "../../hooks/useUrlPosition";
 
 import styles from "./Form.module.css";
 import Button from "../Button/Button";
-import { useNavigate } from "react-router-dom";
 import ButtonBack from "../ButtonBack/ButtonBack";
+import Message from "../Messagae/Message";
+import Spinner from "../Spinner/Spinner";
 
 export function convertToEmoji(countryCode) {
   const codePoints = countryCode
@@ -16,10 +18,48 @@ export function convertToEmoji(countryCode) {
 }
 
 function Form() {
+  const [isLodinCcityName, setisLodinCcityName] = useState(false);
   const [cityName, setCityName] = useState("");
   const [country, setCountry] = useState("");
   const [date, setDate] = useState(new Date());
   const [notes, setNotes] = useState("");
+  const [lat, lng] = useUrlPosition();
+  const [emoji, setEmoji] = useState("");
+  const [geoError, setGeoError] = useState("");
+
+  useEffect(
+    function () {
+      async function fetchCituName() {
+        try {
+          setisLodinCcityName(true);
+          setGeoError("");
+          const res = await fetch(
+            `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}`
+          );
+          const data = await res.json();
+          if (!data.countryCode)
+            throw new Error("that is not a city click some where else :)");
+
+          setCityName(data.city || data.locality || "");
+          setCountry(data.countryName);
+          setEmoji(convertToEmoji(data.countryCode));
+          console.log(data);
+        } catch (error) {
+          setGeoError(error.message);
+        } finally {
+          setisLodinCcityName(false);
+        }
+      }
+      fetchCituName();
+    },
+    [lat, lng]
+  );
+
+  if (isLodinCcityName) return <Spinner />;
+
+  if (geoError) {
+    return <Message message={geoError} />;
+  }
 
   return (
     <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
@@ -30,7 +70,7 @@ function Form() {
           onChange={(e) => setCityName(e.target.value)}
           value={cityName}
         />
-        {/* <span className={styles.flag}>{emoji}</span> */}
+        <span className={styles.flag}>{emoji}</span>
       </div>
 
       <div className={styles.row}>
