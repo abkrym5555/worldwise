@@ -29,7 +29,7 @@ const AuthContext = createContext();
 function AuthProividerContext({ children }) {
   const [{ user, isAuth }, dispatch] = useReducer(reducer, initailState);
 
-  function logIn(email, password) {
+  function login(email, password) {
     if (email === FAKE_USER.email && password === FAKE_USER.password)
       dispatch({ type: "login", payload: FAKE_USER });
   }
@@ -38,7 +38,7 @@ function AuthProividerContext({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={(user, isAuth, logIn, logout)}>
+    <AuthContext.Provider value={{ user, isAuth, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
