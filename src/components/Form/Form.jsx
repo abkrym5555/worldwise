@@ -4,12 +4,13 @@ import { useEffect, useState } from "react";
 import { useUrlPosition } from "../../hooks/useUrlPosition";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-
+import { useCityContext } from "../../Contexts/CityContext";
 import styles from "./Form.module.css";
 import Button from "../Button/Button";
 import ButtonBack from "../ButtonBack/ButtonBack";
 import Message from "../Messagae/Message";
 import Spinner from "../Spinner/Spinner";
+import { useNavigate } from "react-router-dom";
 
 export function convertToEmoji(countryCode) {
   const codePoints = countryCode
@@ -28,9 +29,23 @@ function Form() {
   const [lat, lng] = useUrlPosition();
   const [emoji, setEmoji] = useState("");
   const [geoError, setGeoError] = useState("");
+  const navigate = useNavigate();
+  const { creatCity, isLoding } = useCityContext();
 
-  function handelSubmitForm(e) {
+  async function handelSubmitForm(e) {
     e.preventDefault();
+    if (!cityName && !date) return;
+
+    const newCity = {
+      cityName,
+      country,
+      date,
+      emoji,
+      notes,
+      position: { lat, lng },
+    };
+    await creatCity(newCity);
+    navigate("/app/cities");
   }
 
   useEffect(
@@ -69,10 +84,8 @@ function Form() {
 
   return (
     <form
-      className={styles.form}
-      onSubmit={(e) => {
-        handelSubmitForm(e);
-      }}
+      className={`${styles.form} ${isLoding ? styles.loading : ""}`}
+      onSubmit={handelSubmitForm}
     >
       <div className={styles.row}>
         <label htmlFor="cityName">City name</label>
@@ -87,7 +100,11 @@ function Form() {
       <div className={styles.row}>
         <label htmlFor="date">When did you go to {cityName}?</label>
 
-        <DatePicker selected={date} onChange={(date) => setDate(date)} />
+        <DatePicker
+          id="data"
+          selected={date}
+          onChange={(date) => setDate(date)}
+        />
       </div>
 
       <div className={styles.row}>

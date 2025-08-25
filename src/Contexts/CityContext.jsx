@@ -24,6 +24,26 @@ function CityProvider({ children }) {
       setisLoding(false);
     }
   }
+
+  async function creatCity(newCity) {
+    try {
+      setisLoding(true);
+      const res = await fetch(`http://localhost:9000/cities/`, {
+        method: "POST",
+        body: JSON.stringify(newCity),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      const data = await res.json();
+      setCities((cities) => [...cities, data]);
+    } catch (error) {
+      console.error(error.message);
+    } finally {
+      setisLoding(false);
+    }
+  }
   /*_________renders_________*/
   useEffect(() => {
     async function getData() {
@@ -45,7 +65,9 @@ function CityProvider({ children }) {
   }, []);
 
   return (
-    <CityContext.Provider value={{ cities, isLoding, currentCity, getCity }}>
+    <CityContext.Provider
+      value={{ cities, isLoding, currentCity, getCity, creatCity }}
+    >
       {children}
     </CityContext.Provider>
   );
