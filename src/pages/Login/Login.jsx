@@ -35,9 +35,7 @@ export default function Login() {
         </div>
 
         <div>
-          <button onClick={() => navigate("/app", { replace: true })}>
-            Login
-          </button>
+          <button>Login</button>
         </div>
       </form>
     </main>

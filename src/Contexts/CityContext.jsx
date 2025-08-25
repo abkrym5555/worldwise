@@ -108,8 +108,8 @@ function CityProvider({ children }) {
   }
   /*_________renders_________*/
   useEffect(() => {
+    dispatch({ type: "loading" });
     async function getData() {
-      dispatch({ type: "loading" });
       try {
         const res = await fetch("http://localhost:9000/cities");
         if (!res.ok) throw new Error("can not fetch data$^$^%&$%$^&%$&");
