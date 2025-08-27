@@ -17,6 +17,7 @@ export default function Login() {
     e.preventDefault();
     if (email && password) login(email, password);
   }
+
   useEffect(
     function () {
       if (isAuth) navigate("/app/cities", { replace: true });

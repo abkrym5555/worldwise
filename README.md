@@ -37,6 +37,7 @@ Users should be able to:
 ### What I learned
 
 - How use react router and use context api and make a fake api with JSON to get ans post data from it and handel the Authentication
+- lazy loading by lazy() and suspense
 
 ### Continued development
 
